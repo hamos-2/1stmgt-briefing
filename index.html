@@ -855,6 +855,21 @@
       color: var(--white);
       letter-spacing: -0.02em;
     }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .table-wrap table {
+      margin-top: 0;
+      border: none;
+      border-radius: 0;
+      min-width: 600px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -893,12 +908,109 @@
       gap: 12px;
     }
 
+    section[id] { scroll-margin-top: 84px; }
+    html, body { overflow-x: hidden; }
+
     @media (max-width: 980px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2, .showcase-grid, .sim-grid { grid-template-columns: 1fr; }
       .app-shell { grid-template-columns: 1fr; }
       .app-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
       .mini-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      section { padding: 44px 0; }
+      .hero { padding: 48px 0 40px; }
+      .topbar-inner {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .brand { font-size: 11px; letter-spacing: 0.1em; }
+      .print-btn { padding: 5px 10px; font-size: 10.5px; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; flex-shrink: 0; font-size: 11.5px; }
+
+      .hero-meta { gap: 6px; margin-top: 16px; }
+      .pill { font-size: 11px; padding: 5px 10px; }
+      .kpi-grid { gap: 10px; margin-top: 24px; }
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 21px; }
+      .kpi-sub { font-size: 11px; }
+
+      .card { padding: 16px; }
+      .card-title { flex-wrap: wrap; font-size: 15px; }
+      .ov-flow-box { padding: 14px; }
+      .ov-flow-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .ov-flow-tabs::-webkit-scrollbar { display: none; }
+      .ov-flow-tab { white-space: nowrap; flex-shrink: 0; font-size: 10.5px; padding: 7px 10px; }
+
+      .mode-switch {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      .mode-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 11.5px;
+      }
+
+      .browser-bar { padding: 8px 10px; gap: 6px; }
+      .browser-url { font-size: 10px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .app-sidebar { padding: 10px; gap: 8px; }
+      .sb-items {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        gap: 4px;
+      }
+      .sb-btn { width: auto; font-size: 10px; padding: 5px 9px; border: 1px solid var(--border); }
+      .app-main { padding: 14px 14px 56px; }
+      .app-page-title { font-size: 18px; }
+      .mini-row { flex-wrap: wrap; gap: 4px; font-size: 11px; }
+
+      .phone-frame { max-width: 100%; border-radius: 28px; padding: 9px; }
+      .phone-screen { height: 440px; border-radius: 20px; }
+
+      .sim-triggers {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 10px 12px;
+      }
+      .sim-triggers::-webkit-scrollbar { display: none; }
+      .sim-chip { white-space: nowrap; flex-shrink: 0; font-size: 10.5px; }
+      .sim-feed { padding: 12px; min-height: 220px; }
+      .bubble { max-width: 96%; font-size: 12.5px; }
+
+      .cost-hero { padding: 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .cost-total { font-size: 23px; }
+      th, td { padding: 10px 12px; font-size: 12px; }
     }
     @media print {
       .topbar, .print-btn, .sim-triggers, .mode-switch { display: none !important; }
@@ -1239,17 +1351,19 @@
         <span class="badge badge-ok" id="cost-per-resident">레지던트 1인당 월 약 ₩300~700</span>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>비용 항목</th>
-            <th>역할 (쉽게 이해하기)</th>
-            <th>적용 플랜</th>
-            <th>월 예상 비용 (원화 환산)</th>
-          </tr>
-        </thead>
-        <tbody id="cost-tbody"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>비용 항목</th>
+              <th>역할 (쉽게 이해하기)</th>
+              <th>적용 플랜</th>
+              <th>월 예상 비용 (원화 환산)</th>
+            </tr>
+          </thead>
+          <tbody id="cost-tbody"></tbody>
+        </table>
+      </div>
 
       <div class="cost-note">
         * 환율 기준: $1 ≈ ₩1,400 기준 추정치입니다. <br />
