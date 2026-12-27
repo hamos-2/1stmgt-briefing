@@ -1031,8 +1031,8 @@
         1ST MGT 레지던트 매니저
       </div>
       <nav class="nav-links" aria-label="목차">
-        <a href="#overview">서비스 개요</a>
         <a href="#showcase">화면 체험</a>
+        <a href="#overview">서비스 개요</a>
         <a href="#ai-lead">AI 매니저</a>
         <a href="#cost">예상 운영 비용</a>
         <a href="#roadmap">향후 계획</a>
@@ -1082,10 +1082,57 @@
     </div>
   </section>
 
-  <!-- 2. Functional Overview -->
+  <!-- 2. Interactive Real UI Walkthrough -->
+  <section id="showcase">
+    <div class="container">
+      <div class="eyebrow">01 · 실제 화면 눌러보기</div>
+      <h2>웹과 모바일 앱이 실제로 어떻게 동작하는지 체험해 보세요</h2>
+      <p class="lead">
+        상단에서 <strong>관리자 화면</strong>과 <strong>레지던트 화면</strong>을 전환하고, 좌측 웹 메뉴와 우측 휴대폰 하단 탭을 직접 클릭해 볼 수 있습니다.
+      </p>
+
+      <div class="mode-switch" role="tablist" aria-label="화면 전환">
+        <button class="mode-btn active" id="mode-admin" onclick="setRoleMode('admin')">관리자 화면 보기</button>
+        <button class="mode-btn" id="mode-guest" onclick="setRoleMode('guest')">레지던트 화면 보기</button>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url" id="web-url">1stmgt.kr/ko/admin</div>
+            <span class="badge">PC 웹 화면</span>
+          </div>
+          <div id="web-stage"></div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">
+                <div>
+                  <div class="mono" style="font-size:9px; color:var(--text-secondary); letter-spacing:0.12em;" id="phone-eyebrow">1ST MGT 관리자</div>
+                  <div style="font-size:16px; font-weight:700; color:#fff;" id="phone-title">중앙 관제</div>
+                </div>
+                <span class="badge" id="phone-role-badge">관리자</span>
+              </div>
+              <div class="phone-content" id="phone-content"></div>
+              <div class="phone-tabbar" id="phone-tabbar"></div>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary); margin-top:10px;">
+            스마트폰 앱 (하단 탭을 눌러 화면을 전환해 보세요)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Functional Overview -->
   <section id="overview">
     <div class="container">
-      <div class="eyebrow">01 · 서비스 핵심 기능</div>
+      <div class="eyebrow">02 · 서비스 핵심 기능</div>
       <h2>실제 화면 기준으로 보는 핵심 기능과 동작 흐름</h2>
       <p class="lead">
         레지던트(웹·앱)와 운영 관리자(SYS_ADMIN 웹·앱)가 실제로 사용하는 핵심 화면 모듈과, 현장에서 요청이 처리되는 실시간 연동 흐름입니다.
@@ -1213,56 +1260,9 @@
         </div>
         <div class="ov-flow-grid" id="ov-flow-grid"></div>
         <div style="margin-top:14px; display:flex; justify-content:flex-end;">
-          <a href="#showcase" style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fff; text-decoration:none; padding:6px 12px; border:1px solid var(--border-strong); border-radius:8px; background:rgba(255,255,255,0.05);">
-            아래에서 실제 웹·앱 화면 직접 눌러보기 ↓
+          <a href="#ai-lead" style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fff; text-decoration:none; padding:6px 12px; border:1px solid var(--border-strong); border-radius:8px; background:rgba(255,255,255,0.05);">
+            아래에서 AI 매니저 실시간 체험하기 ↓
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Interactive Real UI Walkthrough -->
-  <section id="showcase">
-    <div class="container">
-      <div class="eyebrow">02 · 실제 화면 눌러보기</div>
-      <h2>웹과 모바일 앱이 실제로 어떻게 동작하는지 체험해 보세요</h2>
-      <p class="lead">
-        상단에서 <strong>관리자 화면</strong>과 <strong>레지던트 화면</strong>을 전환하고, 좌측 웹 메뉴와 우측 휴대폰 하단 탭을 직접 클릭해 볼 수 있습니다.
-      </p>
-
-      <div class="mode-switch" role="tablist" aria-label="화면 전환">
-        <button class="mode-btn active" id="mode-admin" onclick="setRoleMode('admin')">관리자 화면 보기</button>
-        <button class="mode-btn" id="mode-guest" onclick="setRoleMode('guest')">레지던트 화면 보기</button>
-      </div>
-
-      <div class="showcase-grid">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url" id="web-url">1stmgt.kr/ko/admin</div>
-            <span class="badge">PC 웹 화면</span>
-          </div>
-          <div id="web-stage"></div>
-        </div>
-
-        <div class="phone-wrap">
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="phone-header">
-                <div>
-                  <div class="mono" style="font-size:9px; color:var(--text-secondary); letter-spacing:0.12em;" id="phone-eyebrow">1ST MGT 관리자</div>
-                  <div style="font-size:16px; font-weight:700; color:#fff;" id="phone-title">중앙 관제</div>
-                </div>
-                <span class="badge" id="phone-role-badge">관리자</span>
-              </div>
-              <div class="phone-content" id="phone-content"></div>
-              <div class="phone-tabbar" id="phone-tabbar"></div>
-            </div>
-          </div>
-          <div style="font-size:11.5px; color:var(--text-secondary); margin-top:10px;">
-            스마트폰 앱 (하단 탭을 눌러 화면을 전환해 보세요)
-          </div>
         </div>
       </div>
     </div>
